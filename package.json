@@ -1,0 +1,26 @@
+{
+  "name": "estudy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estudy - Smart Adaptive Quiz and Competitive Learning Platform (FYP)",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -k -n API,UI -c green,magenta \"npm run dev:backend\" \"wait-on http://127.0.0.1:5001/api/health -t 120000 -i 250 && npm run dev:frontend\"",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:frontend",
+    "lint": "echo \"(optional) add eslint here\" && exit 0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "wait-on": "^8.0.1"
+  }
+}

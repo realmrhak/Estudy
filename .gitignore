@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+.next/
+out/
+**/.vite/
+**/.turbo/
+
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local data stores (file-backed DB)
+backend/data/
+backend/data/quizsphere.json
+backend/data/quizsphere.sqlite
+backend/data/quizsphere.sqlite-shm
+backend/data/quizsphere.sqlite-wal
+backend/data/users.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+coverage/
+.nyc_output/

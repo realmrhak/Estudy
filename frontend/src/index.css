@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: #F5F6FA;
+    color: #1E1B2E;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.01em;
+  }
+  ::selection { background: #6366F1; color: white; }
+  * { -webkit-tap-highlight-color: transparent; }
+  button, input, select, textarea { font: inherit; }
+
+  /* Accessible focus ring on all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role='button']:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #8B5CF6;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  /* Buttons -------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+           transition-all duration-200 ease-out-expo select-none
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none
+           active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn text-white hover:-translate-y-[1px] shadow-soft hover:shadow-pop;
+    background-image: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  }
+  .btn-primary:hover {
+    background-image: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  }
+  .btn-accent {
+    @apply btn text-white hover:-translate-y-[1px] shadow-soft;
+    background-image: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  }
+  .btn-accent:hover {
+    background-image: linear-gradient(135deg, #7C3AED 0%, #BE185D 100%);
+  }
+  .btn-ghost {
+    @apply btn bg-transparent border border-slate-200 text-slate-600
+           hover:bg-white hover:border-indigo-300 hover:text-indigo-600;
+  }
+  .btn-danger {
+    @apply btn text-white hover:-translate-y-[1px] shadow-soft;
+    background-image: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);
+  }
+  .btn-dark {
+    @apply btn text-white hover:-translate-y-[1px] shadow-soft;
+    background-image: linear-gradient(135deg, #1E1B2E 0%, #2D2A4A 100%);
+  }
+
+  /* Cards ---------------------------------------------------------- */
+  .card {
+    @apply bg-white border border-slate-200/60 rounded-2xl shadow-soft
+           transition-all duration-200 ease-out-expo;
+  }
+  .card-hover {
+    @apply card hover:shadow-pop hover:-translate-y-[2px] hover:border-indigo-200;
+  }
+
+  /* Inputs --------------------------------------------------------- */
+  .input {
+    @apply w-full px-3.5 py-2.5 pr-3 border border-slate-200 rounded-xl text-sm outline-none
+           bg-white text-ink placeholder:text-slate-400
+           transition-all duration-200 ease-out-expo
+           focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20;
+  }
+  .input-error {
+    @apply !border-pink-400 focus:!border-pink-500 focus:!ring-pink-500/20;
+  }
+  .label {
+    @apply block text-xs font-semibold text-slate-600 mb-1.5 tracking-wide;
+  }
+  .form-error {
+    @apply mt-1.5 text-[12px] font-medium text-pink-600;
+  }
+  .form-hint {
+    @apply mt-1.5 text-[12px] text-slate-400;
+  }
+
+  /* Chips ---------------------------------------------------------- */
+  .chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold;
+  }
+  .chip-easy { @apply chip bg-emerald-50 text-emerald-700; }
+  .chip-medium { @apply chip bg-amber-50 text-amber-700; }
+  .chip-hard { @apply chip bg-pink-50 text-pink-700; }
+
+  /* Stat cards ----------------------------------------------------- */
+  .stat-card { @apply card p-5 relative overflow-hidden; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+
+  /* Gradient text helper */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #EC4899 100%);
+  }
+  .bg-gradient-brand {
+    background-image: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  }
+  .bg-gradient-brand-soft {
+    background-image: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.08) 100%);
+  }
+}
+
+/* Custom scrollbar ------------------------------------------------- */
+.scroll-area::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-area::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.20); border-radius: 8px; }
+.scroll-area::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.40); }
+.scroll-area::-webkit-scrollbar-track { background: transparent; }
+
+/* Animations ------------------------------------------------------- */
+@keyframes flash {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+.flash-pts { animation: flash 1s ease-out forwards; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-in { animation: fadeUp 0.25s ease-out both; }
+
+/* Staggered list/card entrance animations */
+.stagger > * {
+  opacity: 0;
+  animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 50ms; }
+.stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 150ms; }
+.stagger > *:nth-child(5) { animation-delay: 200ms; }
+.stagger > *:nth-child(6) { animation-delay: 250ms; }
+.stagger > *:nth-child(7) { animation-delay: 300ms; }
+.stagger > *:nth-child(8) { animation-delay: 350ms; }
+.stagger > *:nth-child(n+9) { animation-delay: 400ms; }
+
+/* Shimmer skeleton ------------------------------------------------- */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(99,102,241,0.04) 25%, rgba(99,102,241,0.10) 37%, rgba(99,102,241,0.04) 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Route page transition ------------------------------------------- */
+.page-enter { animation: pageIn 280ms ease-out both; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion: disable non-essential animations ----------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .stagger > * { opacity: 1 !important; animation: none !important; }
+}
+
+/* Mobile spacing helpers ------------------------------------------ */
+@media (max-width: 640px) {
+  .p-7 { padding: 1rem; }
+  .px-7 { padding-left: 1rem; padding-right: 1rem; }
+  .btn { @apply text-[13px] px-3.5 py-2.5; }
+}

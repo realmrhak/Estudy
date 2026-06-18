@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: estudy-backend
+    env: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        # Render injects PORT automatically; this is a fallback for local runs.
+        value: 10000
+      - key: SEED_ON_START
+        value: "true"
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        # Comma-separated list of allowed CORS origins (your Vercel frontend URL).
+        sync: false
+      - key: MONGODB_URI
+        # Set this to your MongoDB Atlas connection string.
+        sync: false
